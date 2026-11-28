@@ -1,0 +1,41 @@
+#include<iostream>
+using namespace std;
+
+const int IMG_W = 640;
+const int IMG_H = 480;
+
+int main()
+{
+	int x, y;
+	x = 320;
+	y = 240;
+
+	char order;
+	while (cin >> order) {
+		if (order == 'q') {
+			break;
+		}
+
+		if (order == 'w' || order == 's' || order == 'a' || order == 'd') {
+			int n;
+			cin >> n;
+
+			if (order == 'w')
+				y -= n;
+			else if (order == 's')
+				y += n;
+			else if (order == 'a')
+				x -= n;
+			else if (order == 'd')
+				x += n;
+
+			if (x < 0) x = 0;
+			if (y < 0) y = 0;
+			if (x >= IMG_W-1) x = IMG_W - 1;
+			if (y >= IMG_H-1) y = IMG_H - 1;
+
+			cout<<"准星:(" << x << "," << y << ")" << endl;
+		}
+	 }
+	return 0;
+}
