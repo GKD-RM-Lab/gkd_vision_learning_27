@@ -1,0 +1,131 @@
+#include<iostream>
+#include<cmath>
+#include<cstdlib>
+using namespace std;
+
+const int IMG_W = 640;
+const int IMG_H = 480;
+const int MAX_N = 100;
+const int MIN_AREA = 400;
+
+int main()
+{
+	int x, y;
+	x = 320;
+	y = 240;
+
+	int Color[MAX_N];
+	int Left[MAX_N];
+	int Top[MAX_N];
+	int Width[MAX_N];
+	int Height[MAX_N];
+	int Count = 0;
+
+	char order;
+	while (cin >> order) {
+		if (order == 'q') {
+			break;
+		}
+		if (order == 'w' || order == 's' || order == 'a' || order == 'd') {
+			int n;
+			cin >> n;
+			if (order == 'w')
+				y -= n;
+			else if (order == 's')
+				y += n;
+			else if (order == 'a')
+				x -= n;
+			else if (order == 'd')
+				x += n;
+
+			if (x < 0) x = 0;
+			if (y < 0) y = 0;
+			if (x >= IMG_W - 1) x = IMG_W - 1;
+			if (y >= IMG_H - 1) y = IMG_H - 1;
+
+			cout << "准星:(" << x << "," << y << ")" << endl;
+			continue;
+		}
+		if (order == 'x') {
+			int color, left, top, width, height;
+			cin >> color >> left >> top >> width >> height;
+
+			if (Count < MAX_N) {
+				Color[Count] = color;//0蓝1红
+				Left[Count] = left;
+				Top[Count] = top;
+				Width[Count] = width;
+				Height[Count] = height;
+				Count++;
+			}
+
+			int Idx = -1;
+			int Dist = 0;
+			int Area = 0;
+
+			for (int i = 0;i < Count;i++) {
+				if (Color[i] != 1)
+					continue;
+
+				int area = Width[i] * Height[i];
+				if (area < MIN_AREA)
+					continue;
+
+				int cx = Left[i] + Width[i] / 2;
+				int cy = Top[i] + Height[i] / 2;
+
+				int dx = cx - x;
+				int dy = cy - y;
+				int dist = abs( dx) + abs( dy);//曼哈顿距离
+
+				bool better;
+				if (Idx == -1) {
+					better = true;
+				}
+				else if (dist != Dist) {
+					better = (dist < Dist);
+				}
+				else if (area != Area) {
+					better = (area > Area);
+				}
+				else {
+					better = false;
+				}
+
+				if (better) {
+					Idx = i;
+					Dist = dist;
+					Area = area;
+				}
+			}
+
+			if (Idx == -1) {
+				cout << "无有效目标" << endl;
+				continue;
+			}
+
+			int cx = Left[Idx] + Width[Idx] / 2;
+			int cy = Top[Idx] + Height[Idx] / 2;
+			int dx = cx - x;
+			int dy = cy - y;
+
+			cout << "最近敌方装甲板：（" << cx << "," << cy << ")" << ",距离" << Dist << ",调整：[";
+
+			bool Order = false;
+			if (dx != 0) {
+				if (dx < 0) cout << "a  " << -dx;
+				else           cout << "d " << dx;
+				Order = true;
+			}
+			if (dy != 0) {
+				if (Order) cout << ", ";
+				if (dy < 0)cout << "w " << -dy;
+				else          cout << "s " << dy;
+				Order = true;
+			}
+
+			cout << "]" << endl;
+		}
+	}
+	return 0;
+}
