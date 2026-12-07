@@ -1,3 +1,3 @@
 These are tasks for robomaster machine-vision learning.
 
-*Gk*
+*GKD*
