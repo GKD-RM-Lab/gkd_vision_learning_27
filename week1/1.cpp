@@ -3,6 +3,7 @@
 #include <cmath>
 #include <vector>
 #include <algorithm>
+#include <string>
 
 using namespace std;
 
@@ -34,7 +35,7 @@ int calcDistance(int x_c, int y_c, int x_a, int y_a);   // 计算中心位置
 void printMove();                                       // 打印操作
 
 int main() {
-    // freopen("in.txt", "r", stdin);
+    freopen("in.txt", "r", stdin);
 
     while (true) {
         cin >> c;
@@ -45,9 +46,9 @@ int main() {
         } else {
             cin >> n;
             if (c == 'a') x -= (x >= n) ? n : x;
-            if (c == 'd') x += (x + n <= 639) ? n : 639 - x;
+            if (c == 'd') x += (639 - x >= n) ? n : 639 - x;
             if (c == 'w') y -= (y >= n) ? n : y;
-            if (c == 's') y += (y + n <= 479) ? n : 479 - y;
+            if (c == 's') y += (479 - y >= n) ? n : 479 - y;
             cout << "准星: (" << x << ", " << y << ")\n";
         }
     }
@@ -78,6 +79,9 @@ int calcDistance(int x_c, int y_c, int x_a, int y_a) {
 void printMove() {
     if (Count == 0) { cout << "无有效目标\n"; return; }
 
+    for (result& r : detect) {
+        r.distance = calcDistance(x, y, r.centreX, r.centreY);
+    }
     sort(detect.begin(), detect.end());
     
     result r = detect[0];
