@@ -35,7 +35,7 @@ int calcDistance(int x_c, int y_c, int x_a, int y_a);   // 计算中心位置
 void printMove();                                       // 打印操作
 
 int main() {
-    freopen("in.txt", "r", stdin);
+    // freopen("in.txt", "r", stdin);
 
     while (true) {
         cin >> c;
